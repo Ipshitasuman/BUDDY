@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17102d">
+<title>BUDDYVERSE // Birthday Protocol</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Permanent+Marker&display=swap');
+:root{--ink:#17102d;--paper:#fff8e9;--pink:#ff6b9d;--yellow:#ffe36e;--blue:#7be3e8;--purple:#a78bfa;--green:#b8f28b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}button{font:inherit;cursor:pointer}.noise{position:fixed;inset:0;pointer-events:none;opacity:.055;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:15px 5vw;background:#17102dcc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff18}.logo{font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.12em;color:var(--yellow)}.navright{display:flex;gap:10px;align-items:center}.pill{border:1px solid #ffffff40;background:transparent;color:var(--paper);border-radius:99px;padding:8px 13px;font-size:.75rem}.pill:hover{background:#ffffff18}.sound{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff50;background:#ffffff12;color:white}
+main{max-width:1100px;margin:auto;padding:95px 22px 80px}.screen{min-height:78vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:35px 0}.eyebrow{font: .72rem 'DM Mono',monospace;letter-spacing:.17em;color:var(--blue);text-transform:uppercase}.hero{text-align:center;align-items:center;min-height:88vh}.hero h1{font-size:clamp(3.5rem,12vw,8.8rem);line-height:.83;letter-spacing:-.09em;margin:22px 0 18px;text-transform:uppercase}.hero h1 span{display:block;color:var(--pink);font-family:'Permanent Marker',cursive;letter-spacing:-.06em;transform:rotate(-3deg)}.hero p{max-width:560px;color:#ded7f2;font-size:1.08rem;line-height:1.6}.stamp{display:inline-block;background:var(--yellow);color:var(--ink);font: .72rem 'DM Mono',monospace;padding:8px 12px;transform:rotate(3deg);margin:8px}.btn{border:0;border-radius:12px;padding:14px 20px;font-weight:700;background:var(--pink);color:#230d28;box-shadow:5px 5px 0 #fff3d0;transition:.18s transform,.18s box-shadow}.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #fff3d0}.btn.secondary{background:var(--yellow)}.btn.ghost{background:transparent;color:var(--paper);border:1px solid #ffffff55;box-shadow:none}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:13px;margin-top:22px}.mascot{font-size:clamp(4rem,12vw,7rem);animation:bob 2.8s ease-in-out infinite;filter:drop-shadow(0 10px 15px #0005)}@keyframes bob{50%{transform:translateY(-13px) rotate(5deg)}}.float{position:absolute;font-size:2rem;animation:float 5s ease-in-out infinite;pointer-events:none}.f1{left:8%;top:22%}.f2{right:8%;top:28%;animation-delay:-2s}.f3{left:17%;bottom:14%;animation-delay:-1s}@keyframes float{50%{transform:translateY(-18px) rotate(15deg)}}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.sectionhead h2{font-size:clamp(2.2rem,6vw,4.5rem);line-height:.95;letter-spacing:-.07em;margin:10px 0}.sectionhead p{color:#c8bfdc;max-width:330px;line-height:1.5}.tag{font: .68rem 'DM Mono',monospace;color:var(--ink);background:var(--blue);padding:7px 10px;border-radius:5px;display:inline-block}
+.panel{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:8px 8px 0 var(--purple);position:relative;overflow:hidden}.panel h3{font-size:1.7rem;margin:0 0 8px}.panel p{line-height:1.55}.warning{font: .7rem 'DM Mono',monospace;color:#775b89;letter-spacing:.1em}.choice{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.choice .btn{box-shadow:4px 4px 0 #241334}.toast{margin-top:16px;padding:12px 14px;background:#ffe36e;border-radius:10px;font-weight:700;display:none}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:#261b43;border:1px solid #ffffff22;border-radius:16px;padding:20px;min-height:190px;position:relative;transform:rotate(var(--r,0deg));transition:.2s}.card:hover{transform:translateY(-6px) rotate(0)}.card .emoji{font-size:2rem}.card h3{margin:12px 0 6px;font-size:1.15rem}.card p{margin:0;color:#d3cbe3;line-height:1.45;font-size:.92rem}.award{font: .65rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.1em}.memorygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.memory{background:#fff7e6;color:#20152f;border-radius:12px;padding:12px;transform:rotate(var(--r));box-shadow:0 8px 22px #0003}
+
+/* ===== SQUARE PHOTO TILES ===== */
+.photo{aspect-ratio:1/1;width:100%;height:auto;min-height:0;padding:0;position:relative;display:block;overflow:hidden;border-radius:8px;border:2px dashed #b9a8c7;background:linear-gradient(135deg,#ffd5e4,#d9d1ff)}
+/* blurred copy of the photo fills any empty space around the full image */
+.photo::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(18px) brightness(.85)}
+.photo img{position:relative;z-index:1;width:100%;height:100%;display:block;object-fit:contain}
+/* optional: add class "fill" to a tile to crop to a full square instead (photos, not screenshots) */
+.photo.fill::before{display:none}
+.photo.fill img{object-fit:cover;object-position:50% 25%}
+
+.memory strong{display:block;margin:10px 0 4px}.memory small{color:#65536f}.editnote{color:#c9c0d8;font-size:.85rem;line-height:1.5;margin:12px 0}.quizbox{max-width:720px}.progress{height:7px;background:#ffffff22;border-radius:20px;overflow:hidden;margin:16px 0 24px}.progress div{height:100%;width:0;background:var(--green);transition:.3s}.question{font-size:clamp(1.3rem,4vw,2rem);font-weight:700;line-height:1.2}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.answer{background:#ffffff12;border:1px solid #ffffff40;color:white;border-radius:12px;padding:14px;text-align:left}.answer:hover,.answer.selected{background:var(--yellow);color:var(--ink)}.letter{background:#fff5e4;color:#261738;padding:clamp(22px,5vw,48px);border-radius:5px;box-shadow:10px 10px 0 var(--pink);max-width:800px;margin:auto;transform:rotate(-.5deg)}.letter h2{font-family:'Permanent Marker',cursive;font-size:clamp(2.3rem,6vw,4rem);margin:0 0 15px}.letter p{font-size:1.05rem;line-height:1.8;white-space:pre-line}.sign{font-family:'Permanent Marker',cursive;font-size:1.7rem;color:#c03d75}.cakewrap{text-align:center}.cake{font-size:7rem;display:inline-block;animation:cake 2s ease-in-out infinite}@keyframes cake{50%{transform:scale(1.08) rotate(2deg)}}.hidden{display:none!important}.footer{text-align:center;color:#a99fbd;font: .7rem 'DM Mono',monospace;padding:45px 0 15px}.modal{position:fixed;inset:0;background:#10091eeF;z-index:30;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{background:var(--paper);color:var(--ink);padding:28px;border-radius:18px;max-width:500px;width:100%;text-align:center}.modalbox h3{font-size:2rem;margin:8px}.close{float:right;border:0;background:transparent;font-size:1.4rem}.confetti{position:fixed;top:-20px;width:10px;height:15px;z-index:50;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.8}}.spark{color:var(--yellow)}
+@media(max-width:700px){main{padding:85px 17px 50px}.screen{min-height:auto;padding:65px 0}.hero{min-height:85vh}.sectionhead{display:block}.sectionhead p{margin-top:10px}.grid,.memorygrid{grid-template-columns:1fr 1fr}.memorygrid .memory:last-child{grid-column:span 2}.answers{grid-template-columns:1fr}.float{font-size:1.4rem}.navright .pill{display:none}}
+@media(max-width:430px){.grid,.memorygrid{grid-template-columns:1fr}.memorygrid .memory:last-child{grid-column:auto}.hero h1{font-size:3.6rem}.card{min-height:150px}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<nav><div class="logo">BUDDYVERSE.exe <span class="spark">✦</span></div><div class="navright"><button class="pill" onclick="document.querySelector('#roast').scrollIntoView()">SKIP TO CHAOS ↓</button><button class="sound" id="soundBtn" title="Toggle sound" onclick="toggleSound()">♫</button></div></nav>
+<main>
+<section class="screen hero" id="top">
+ <span class="float f1">💥</span><span class="float f2">🛸</span><span class="float f3">🧃</span>
+ <div class="stamp">TOP SECRET // BIRTHDAY DIVISION</div>
+ <div class="mascot">🕺</div>
+ <div class="eyebrow">A highly questionable digital experience presents</div>
+ <h1>THE <span>BUDDY</span>VERSE</h1>
+ <p>One birthday. One certified menace. Approximately <b>zero</b> peaceful brain cells. This website has been created to celebrate the legend known as <b>Buddy</b>.</p>
+ <div class="actions"><button class="btn" onclick="startProtocol()">INITIATE BIRTHDAY PROTOCOL 🚀</button><button class="btn ghost" onclick="showModal('A quick disclaimer','This website contains affection, questionable humour and an unreasonable amount of friendship. Proceed at your own risk.')">Read disclaimer</button></div>
+ <div class="eyebrow" style="margin-top:35px">Scroll at your own risk ↓</div>
+</section>
+<section class="screen" id="protocol">
+ <div class="sectionhead"><div><span class="tag">01 / IDENTITY CHECK</span><h2>HALT, CITIZEN.</h2></div><p>Our highly advanced system has detected a birthday-shaped disturbance in the universe.</p></div>
+ <div class="panel">
+  <div class="warning">⚠ SECURITY CHECK // SUBJECT IDENTIFICATION REQUIRED</div>
+  <h3>Are you the birthday menace known as Buddy?</h3>
+  <p>We need to verify that the person responsible for all this nonsense is, in fact, you.</p>
+  <div class="choice"><button class="btn" onclick="identity('yes')">YES. I AM THE LEGEND 😎</button><button class="btn secondary" onclick="identity('no')">NO. I AM A DONKEY 🫏</button></div>
+  <div class="toast" id="identityToast"></div>
+ </div>
+</section>
+<section class="screen" id="roast">
+ <div class="sectionhead"><div><span class="tag">02 / ROAST DEPARTMENT</span><h2>THE CRIMINAL<br>RECORD.</h2></div><p>After years of friendship, the evidence has become impossible to ignore.</p></div>
+ <div class="grid">
+  <article class="card" style="--r:-1deg"><div class="emoji">🏆</div><div class="award">AWARD NO. 001</div><h3>CEO of Startups</h3><p>For consistently contributing absolutely amazing ideas which sometimes goes all over my head but its okiee.</p></article>
+  <article class="card" style="--r:1deg"><div class="emoji">🧠</div><div class="award">AWARD NO. 002</div><h3>Smarty Pants</h3><p>One with the intellectual knowlegde to drown the whole black hole.</p></article>
+  <article class="card" style="--r:-.5deg"><div class="emoji">📢</div><div class="award">AWARD NO. 003</div><h3>Professional Accident expert</h3><p>Can turn a normal healthy scooty ride into a 150km/h disaster.</p></article>
+  <article class="card" style="--r:1deg"><div class="emoji">🫠</div><div class="award">AWARD NO. 004</div><h3>Walking Plot Twist</h3><p>Every conversation starts normal and ends with him breaking someones neck 💀.</p></article>
+  <article class="card" style="--r:-1deg"><div class="emoji">🕵️</div><div class="award">AWARD NO. 005</div><h3>Certified Confusion</h3><p>Has the rare ability to ask a question and confuse the person answering it with how deep the question is.</p></article>
+  <article class="card" style="--r:.5deg"><div class="emoji">❤️</div><div class="award">AWARD NO. 006</div><h3>Annoying But Essential</h3><p>Unfortunately, the universe would be much less entertaining without you and your dark humour.</p></article>
+ </div>
+ <div class="actions"><button class="btn secondary" onclick="showModal('Official verdict','GUILTY. Sentence: lifelong friendship, unlimited teasing and mandatory birthday cake.')">View official verdict ⚖️</button></div>
+</section>
+<section class="screen" id="memories">
+ <div class="sectionhead"><div><span class="tag">03 / ARCHIVE ACCESS</span><h2>THE MEMORY<br>VAULT.</h2></div><p>2 and 1/2 years of friendship. A suspicious number of random conversations. A lifetime supply of "remember when..."</p></div>
+ <p class="editnote"></p>
+ <div class="memorygrid">
+  <div class="memory" style="--r:-2deg"><div class="photo" style="--bg:url(images/1.jpg)"><img src="images/1.jpg" alt="The original Radhe Radhe conversation"></div><strong>The Origin Story</strong><small contenteditable="true">And to think, all of this started with a simple 'Hello Radhe Radhe'. Little did I know that this random conversation would become such a beautiful part of my life. ❤️</small></div>
+  <div class="memory" style="--r:2deg"><div class="photo" style="--bg:url(images/2.jpg)"><img src="images/2.jpg" alt="The chaos"></div><strong>Peak Clownery</strong><small contenteditable="true">The day was still a surprise that how you clicked a alien pic yourself despite nearly unaliving one of your friends for doing the same thing. HYPOCRICY!</small></div>
+  <div class="memory" style="--r:-1deg"><div class="photo" style="--bg:url(images/3.jpeg)"><img src="images/3.jpeg" alt="The convo"></div><strong>Random Conversations</strong><small contenteditable="true">This would never get old between us😂, ohh how i loved the frustration you had when i called you that, Isnt it rignt KIDDO.</small></div>
+  <div class="memory" style="--r:1deg"><div class="photo" style="--bg:url(images/4.jpeg)"><img src="images/4.jpeg" alt="The good days"></div><strong>The Good Days</strong><small contenteditable="true">That movie was good because of our peak commentry in between 😜 and not to forget the foursome which i definitely thought happened in the boys restroom.</small></div>
+  <div class="memory" style="--r:-2deg"><div class="photo" style="--bg:url(images/5.jpeg)"><img src="images/5.jpeg" alt="Unreleased footage"></div><strong>Unreleased Footage</strong><small contenteditable="true">Some madness which shows why we became friends because being mad and crazy have always been the core essense of our friendship.</small></div>
+  <div class="memory" style="--r:2deg"><div class="photo" style="--bg:url(images/6.jpeg)"><img src="images/6.jpeg" alt="A beautiful memory"></div><strong>More Memories Loading</strong><small contenteditable="true">Who's this pretty boiii ? Damn the haircut looks great on you though and the smile thats cuteee.</small></div>
+ </div>
+ <div class="actions"></div>
+</section>
+<section class="screen" id="quiz">
+ <div class="sectionhead"><div><span class="tag">04 / BUDDY EXAMINATION</span><h2>PROVE YOU<br>KNOW YOURSELF.</h2></div><p>A very serious exam prepared by an extremely unserious friend.</p></div>
+ <div class="panel quizbox">
+  <div class="warning">BUDDY KNOWLEDGE ASSESSMENT // NO GOOGLE ALLOWED</div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div id="quizContent"><div class="question">Ready to test your Buddy-level credentials?</div><p>There are 5 questions. Your dignity may not survive.</p><button class="btn" onclick="beginQuiz()">START EXAM 📝</button></div>
+ </div>
+</section>
+<section class="screen" id="letter">
+ <div class="sectionhead"><div><span class="tag">05 / A RARE SERIOUS MOMENT</span><h2>OKAY, JOKES<br>ASIDE.</h2></div><p>Plot twist: beneath all the chaos, there is a very real appreciation for you.</p></div>
+ <article class="letter">
+  <h2>Dear Buddy,</h2>
+ <p contenteditable="true" id="letterText">I genuinely don't know how to put 2 and 1/2 years of friendship into one little message, but I'll try.
+
+Somehow, between all the random conversations, stupid jokes, endless teasing and moments in which we genuinely were each others support have been close to my heart despite my bad memory ofcourse,and also the moments which probably made absolutely no sense to anyone else, you became someone I'm genuinely grateful to have in my life.
+
+Thank you for being someone I can laugh with, talk to, annoy without reason and create the most random memories with. Thank you for all the little things, even the ones you probably don't realise matter, specially at the times when you start your absolutely amazing fanta maggie recipie at 3am in the crack of night. Life would be a lot less entertaining without your existance in my life probably and how can i forget the traumatising experience of you making me watch the Savita bhabhi comic, yeah that is gonna haunt me forever.
+
+I hope this new year brings you happiness, exciting opportunities, good health, big wins and countless reasons to smile. I hope you never stop being your wonderfully weird self (in a good way ofc). And yeah i wont be forgetting the fact that I wasnt offered the slice of the cake after you cut it. I mean how dare you 😤.
+
+And no matter how much I pull your leg, make fun of you or act like you're the most irritating human alive, just know that you're genuinely special to me. I'm really glad I got to know you, and I hope we continue making countless more memories, having ridiculous conversations and annoying each other for years to come. Here's to more memories, more inside jokes and many more years of tolerating each other.
+
+Happy birthday, Buddy. I'm really glad our paths crossed. ❤️</p>
+  <div class="sign">Your favourite headache ♡</div>
+  <p class="warning">P.S. Don't get emotional. I have a reputation to maintain.</p>
+ </article>
+ <div class="actions"><button class="btn secondary" onclick="showModal('A tiny reminder','You are appreciated more than this website can possibly explain. Now stop being wholesome and eat cake.')">One more thing 💌</button></div>
+</section>
+<section class="screen cakewrap" id="finale">
+ <span class="tag">06 / FINAL BOSS</span>
+ <h2 style="font-size:clamp(2.5rem,8vw,6rem);letter-spacing:-.07em;line-height:.9">HAPPY BIRTHDAY,<br><span style="color:var(--pink)">BUDDY!</span></h2>
+ <div class="cake">🎂</div>
+ <p style="font-size:1.1rem;max-width:560px;margin:10px auto 20px">Congratulations! You have successfully survived another trip around the sun (P.S. buddhe ho rhe ho). Unfortunately, your contract with me has no expiry date. Now blow the candles and make a wish.</p>
+ <div class="actions"><button class="btn" onclick="celebrate()">RELEASE THE CONFETTI 🎉</button><button class="btn secondary" onclick="showModal('Friendship certificate','This certifies that BUDDY is officially annoying, ridiculously memorable and permanently important. Valid forever. No refunds.')">Claim friendship certificate 🏅</button><button class="btn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">Replay the chaos ↻</button></div>
+ <div class="footer">MADE WITH 47% LOVE · 53% NONSENSE · 100% MADNESS<br> BUDDYVERSE 2026</div>
+</section>
+</main>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div style="font-size:2.5rem">🛸</div><h3 id="modalTitle">Hello</h3><p id="modalText"></p><button class="btn" onclick="closeModal()">UNDERSTOOD, YOUR HONOUR</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+function startProtocol(){document.querySelector('#protocol').scrollIntoView({behavior:'smooth'});beep(520,.08)}
+function identity(answer){const t=$('identityToast');t.style.display='block';t.textContent=answer==='yes'?'IDENTITY CONFIRMED. Unfortunately. Welcome, you absolute menace. 😭':'LIE DETECTED. Nice try, Buddy. The system knows your nonsense. 🫏';beep(answer==='yes'?660:180,.12)}
+function showModal(title,msg){$('modalTitle').textContent=title;$('modalText').textContent=msg;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+const questions=[
+ {q:'What is the official language of this friendship?',a:['Sarcasm','Ancient Greek','Corporate emails','Silence'],correct:0,fun:'Correct. Fluent in sarcasm, with a minor in nonsense.'},
+ {q:'What happens when you sa bas 5 min aur?',a:['A 2-second story','A 4-hour podcast','A scientific lecture','Everyone goes home'],correct:2,fun:'Exactly. Please respect the runtime.(p.s. I love them but i get too sleepy to understand half the shit.)'},
+ {q:'What is the most likely reason for a random chat?',a:['World peace','A Nobel Prize discovery','Absolutely no reason','A formal meeting'],correct:2,fun:'No context No warning Just vibes and a hell lot of memories.'},
+ {q:'What is Buddy\'s greatest achievement?',a:['Being normal','Being smarty pants','Breaking bones','Early bedtime'],correct:3,fun:'A prestigious and well-earned title after a lot of experience.'},
+ {q:'How long is this friendship contract valid?',a:['One week','Until the next roast','Forever, unfortunately','Until Wi-Fi ends'],correct:2,fun:'Correct. There is no unsubscribe button.'}
+];
+let qi=0,score=0;
+function beginQuiz(){qi=0;score=0;renderQuestion()}
+function renderQuestion(){const q=questions[qi];$('progressBar').style.width=(qi/questions.length*100)+'%';$('quizContent').innerHTML=`<div class="warning">QUESTION ${qi+1} OF ${questions.length}</div><div class="question">${q.q}</div><div class="answers">${q.a.map((a,i)=>`<button class="answer" onclick="answerQuiz(${i})">${a}</button>`).join('')}</div><p id="feedback" style="font-weight:700;margin-top:15px"></p>`}
+function answerQuiz(i){const q=questions[qi];const buttons=document.querySelectorAll('.answer');buttons.forEach(b=>b.disabled=true);if(i===q.correct){score++;buttons[i].classList.add('selected')}else{buttons[i].style.background='#ff9c9c';buttons[i].style.color='#241334';buttons[q.correct].classList.add('selected')}$('feedback').textContent=q.fun;setTimeout(()=>{qi++;if(qi<questions.length)renderQuestion();else showResults()},1250)}
+function showResults(){$('progressBar').style.width='100%';$('quizContent').innerHTML=`<div style="font-size:3rem">🏅</div><div class="question">EXAM COMPLETE.</div><h2>${score}/5 — ${score===5?'LEGENDARY MENACE':score>=3?'CERTIFIED BUDDY':'SUSPICIOUSLY CONFUSED'}</h2><p>You have earned a lifetime membership to this friendship. No cancellations permitted.</p><button class="btn" onclick="beginQuiz()">RETake THE EXAM ↻</button>`;celebrate()}
+function celebrate(){for(let i=0;i<100;i++){const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.background=['#ff6b9d','#ffe36e','#7be3e8','#a78bfa','#b8f28b'][i%5];el.style.animationDuration=(2+Math.random()*3)+'s';el.style.animationDelay=(Math.random()*.8)+'s';el.style.transform=`rotate(${Math.random()*360}deg)`;document.body.appendChild(el);setTimeout(()=>el.remove(),6000)}beep(880,.16)}
+let audioCtx=null,soundOn=true;
+function beep(freq,dur){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.06,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
+function toggleSound(){soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫':'♪';if(soundOn)beep(600,.1)}
+// Give editable captions a visible focus state.
+document.querySelectorAll('[contenteditable="true"]').forEach(el=>{el.title='Tap to edit this text';el.addEventListener('focus',()=>el.style.outline='2px dashed #ff6b9d');el.addEventListener('blur',()=>el.style.outline='none')});
+</script>
+</body>
+</html>
